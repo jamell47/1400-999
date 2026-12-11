@@ -1,0 +1,68 @@
+.promo-banner {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  padding: var(--space-md) 0;
+  white-space: nowrap;
+}
+
+.promo-track {
+  display: flex;
+  align-items: center;
+  will-change: transform;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-lg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 0 var(--space-lg);
+}
+
+.marquee-separator {
+  color: var(--color-grey-light);
+  opacity: 0.5;
+}
+
+.promo-gradient {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 200px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.promo-gradient-left {
+  left: 0;
+  background: linear-gradient(90deg, var(--color-black), transparent);
+}
+
+.promo-gradient-right {
+  right: 0;
+  background: linear-gradient(270deg, var(--color-black), transparent);
+}
+
+@media (max-width: 768px) {
+  .marquee-item {
+    font-size: 0.75rem;
+    gap: var(--space-md);
+    padding: 0 var(--space-md);
+  }
+
+  .promo-gradient {
+    width: 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-track {
+    animation: none !important;
+  }
+}

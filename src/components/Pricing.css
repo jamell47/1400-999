@@ -1,0 +1,514 @@
+.pricing {
+  background-color: var(--color-cream);
+}
+
+.pricing-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.pricing-categories {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-xl));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.pricing-category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.pricing-category-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.pricing-category-card.active {
+  border-color: var(--color-black);
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.pricing-category-card.active .category-title,
+.pricing-category-card.active .category-desc,
+.pricing-category-card.active .category-select {
+  color: var(--color-white);
+}
+
+.pricing-category-card.active .category-icon {
+  color: var(--color-white);
+}
+
+.category-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-cream-dark);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-black);
+  transition: all var(--transition-base);
+}
+
+.pricing-category-card.active .category-icon {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--color-white);
+}
+
+.category-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-black);
+  transition: color var(--transition-base);
+}
+
+.category-desc {
+  font-size: 0.875rem;
+  color: var(--color-grey);
+  transition: color var(--transition-base);
+  margin: 0;
+}
+
+.category-select {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-grey-light);
+  transition: color var(--transition-base);
+}
+
+.pricing-calculator {
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: var(--space-xl);
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.calculator-header {
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.calculator-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-black);
+  margin-bottom: var(--space-xs);
+}
+
+.calculator-subtitle {
+  font-size: 0.9375rem;
+  color: var(--color-grey);
+  margin: 0;
+}
+
+.calculator-packages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.package-option {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-lg);
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.package-option:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.package-option.selected {
+  border-color: var(--color-black);
+  box-shadow: 0 0 0 2px var(--color-cream), 0 0 0 4px var(--color-black);
+}
+
+.package-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.package-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-black);
+}
+
+.package-price {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-black);
+  white-space: nowrap;
+}
+
+.package-desc {
+  font-size: 0.8125rem;
+  color: var(--color-grey);
+  margin-bottom: var(--space-md);
+  line-height: 1.6;
+}
+
+.package-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.package-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  font-size: 0.75rem;
+  color: var(--color-grey);
+  line-height: 1.5;
+}
+
+.feature-check {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #00d4aa;
+  font-size: 10px;
+}
+
+.feature-check::before {
+  content: '✓';
+}
+
+.package-not-included {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.package-not-included li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  font-size: 0.75rem;
+  color: var(--color-grey-light);
+  line-height: 1.5;
+  opacity: 0.6;
+}
+
+.feature-cross {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-grey-light);
+  font-size: 10px;
+}
+
+.feature-cross::before {
+  content: '✕';
+}
+
+.package-recommended {
+  display: inline-block;
+  margin-top: var(--space-md);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  background-color: var(--color-black);
+  border-radius: 100px;
+  width: fit-content;
+}
+
+.calculator-addons {
+  margin-bottom: var(--space-xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--color-border);
+}
+
+.addons-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-black);
+  margin-bottom: var(--space-md);
+}
+
+.addons-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+}
+
+.addon-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.addon-option:hover {
+  border-color: var(--color-border-strong);
+}
+
+.addon-option.selected {
+  border-color: var(--color-black);
+  background-color: var(--color-cream-dark);
+}
+
+.addon-checkbox {
+  display: none;
+}
+
+.addon-label {
+  flex: 1;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-black);
+}
+
+.addon-price {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-grey);
+  white-space: nowrap;
+}
+
+.calculator-summary {
+  background-color: var(--color-cream-dark);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: var(--space-lg);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) 0;
+  font-size: 0.9375rem;
+  color: var(--color-black);
+}
+
+.summary-row.total {
+  font-weight: 600;
+  font-size: 1.125rem;
+  padding-top: var(--space-md);
+  margin-top: var(--space-sm);
+  border-top: 1px solid var(--color-border);
+}
+
+.summary-row.grand-total {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--color-black);
+  padding-top: var(--space-md);
+  margin-top: var(--space-sm);
+  border-top: 2px solid var(--color-black);
+}
+
+.summary-divider {
+  height: 1px;
+  background-color: var(--color-border);
+  margin: var(--space-sm) 0;
+}
+
+.btn-full {
+  width: 100%;
+  margin-top: var(--space-lg);
+}
+
+.pricing-breakdown {
+  margin-top: var(--space-3xl);
+  padding-top: var(--space-2xl);
+  border-top: 1px solid var(--color-border);
+}
+
+.breakdown-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-black);
+  margin-bottom: var(--space-lg);
+}
+
+.breakdown-table {
+  overflow-x: auto;
+}
+
+.breakdown-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.breakdown-table th,
+.breakdown-table td {
+  padding: var(--space-md);
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.breakdown-table th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-grey);
+  background-color: var(--color-cream-dark);
+}
+
+.breakdown-table td {
+  font-size: 0.875rem;
+  color: var(--color-black);
+}
+
+.type-badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border-radius: 100px;
+}
+
+.type-badge.package {
+  background-color: var(--color-cream-dark);
+  color: var(--color-black);
+}
+
+.type-badge.addon {
+  background-color: rgba(255, 184, 0, 0.15);
+  color: #b88600;
+}
+
+.breakdown-empty {
+  text-align: center;
+  padding: var(--space-xl);
+  color: var(--color-grey);
+}
+
+.pricing-notes {
+  margin-top: var(--space-3xl);
+  padding: var(--space-xl);
+  background-color: var(--color-cream-dark);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.pricing-notes h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-black);
+  margin-bottom: var(--space-md);
+}
+
+.pricing-notes ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.pricing-notes li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  font-size: 0.8125rem;
+  color: var(--color-grey);
+  line-height: 1.6;
+}
+
+.pricing-notes li::before {
+  content: '•';
+  color: var(--color-black);
+  font-weight: bold;
+}
+
+@media (max-width: 1024px) {
+  .pricing-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pricing-categories {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .pricing-category-card {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .calculator-packages {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .pricing-category-card {
+    min-width: 100%;
+  }
+
+  .addons-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-category-card,
+  .package-option,
+  .addon-option,
+  .category-icon {
+    transition: none;
+  }
+}

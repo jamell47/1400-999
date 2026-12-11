@@ -1,0 +1,411 @@
+.voice-trigger {
+  position: fixed;
+  bottom: var(--space-xl);
+  right: var(--space-xl);
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background-color: var(--color-black);
+  color: var(--color-white);
+  border: 1px solid var(--color-black);
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-xl);
+}
+
+.voice-trigger:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.voice-trigger.open {
+  border-radius: 100px 100px 0 100px;
+}
+
+.trigger-ring {
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--color-black);
+  border-radius: 104px;
+  opacity: 0.3;
+  animation: ringPulse 2s ease-out infinite;
+}
+
+@keyframes ringPulse {
+  0% { transform: scale(1); opacity: 0.3; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.voice-trigger.open .trigger-ring {
+  animation: none;
+  opacity: 0;
+}
+
+.trigger-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.trigger-text {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.voice-trigger.open .trigger-text {
+  display: none;
+}
+
+.voice-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 950;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.voice-panel {
+  position: fixed;
+  bottom: var(--space-xl);
+  right: var(--space-xl);
+  width: 380px;
+  max-width: calc(100vw - 2rem);
+  max-height: 600px;
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-xl);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: panelSlideUp 0.3s var(--transition-spring);
+}
+
+@keyframes panelSlideUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.voice-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-cream-dark);
+}
+
+.voice-header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.voice-avatar {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  border-radius: 50%;
+}
+
+.voice-header h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-black);
+  margin: 0;
+}
+
+.voice-status {
+  font-size: 0.625rem;
+  font-weight: 500;
+  color: var(--color-grey);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.voice-close {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-grey);
+  border-radius: 8px;
+  transition: all var(--transition-fast);
+}
+
+.voice-close:hover {
+  background-color: var(--color-cream-darker);
+  color: var(--color-black);
+}
+
+.voice-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.voice-message {
+  display: flex;
+  gap: var(--space-sm);
+  max-width: 85%;
+  animation: messageIn 0.3s ease-out;
+}
+
+@keyframes messageIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.voice-message.bot {
+  align-self: flex-start;
+}
+
+.voice-message.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.message-avatar {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-cream-dark);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-black);
+  flex-shrink: 0;
+}
+
+.voice-message.user .message-avatar {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  border-color: var(--color-black);
+}
+
+.message-content {
+  background-color: var(--color-cream-dark);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: var(--space-sm) var(--space-md);
+}
+
+.voice-message.user .message-content {
+  background-color: var(--color-black);
+  border-color: var(--color-black);
+}
+
+.message-content p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-black);
+  margin: 0;
+}
+
+.voice-message.user .message-content p {
+  color: var(--color-white);
+}
+
+.message-time {
+  display: block;
+  font-size: 0.625rem;
+  color: var(--color-grey-light);
+  margin-top: var(--space-xs);
+}
+
+.voice-message.user .message-time {
+  color: var(--color-grey);
+}
+
+.voice-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding: 0 var(--space-lg) var(--space-md);
+}
+
+.quick-action-btn {
+  padding: 0.5rem 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-black);
+  background-color: var(--color-cream-dark);
+  border: 1px solid var(--color-border);
+  border-radius: 100px;
+  transition: all var(--transition-fast);
+}
+
+.quick-action-btn:hover {
+  border-color: var(--color-black);
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.voice-input-area {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-cream-dark);
+}
+
+.voice-input-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-border);
+  border-radius: 100px;
+  padding: 0 var(--space-md);
+  transition: all var(--transition-fast);
+}
+
+.voice-input-wrapper:focus-within {
+  border-color: var(--color-black);
+}
+
+.voice-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: var(--space-sm) 0;
+  font-size: 0.875rem;
+  color: var(--color-black);
+  outline: none;
+}
+
+.voice-input::placeholder {
+  color: var(--color-grey-light);
+}
+
+.voice-mic-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-grey);
+  border-radius: 50%;
+  transition: all var(--transition-fast);
+}
+
+.voice-mic-btn:hover:not(:disabled) {
+  background-color: var(--color-cream-dark);
+  color: var(--color-black);
+}
+
+.voice-mic-btn.listening {
+  color: var(--color-white);
+  background-color: #dc2626;
+  animation: micPulse 1s ease-in-out infinite;
+}
+
+@keyframes micPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+}
+
+.voice-mic-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.voice-send-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  border-radius: 50%;
+  transition: all var(--transition-fast);
+}
+
+.voice-send-btn:hover:not(:disabled) {
+  background-color: var(--color-black-soft);
+  transform: scale(1.05);
+}
+
+.voice-send-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+.voice-notice {
+  padding: 0 var(--space-lg) var(--space-md);
+  font-size: 0.6875rem;
+  color: var(--color-grey);
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .voice-trigger {
+    bottom: var(--space-md);
+    right: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .trigger-text {
+    display: none;
+  }
+
+  .voice-panel {
+    bottom: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 16px 16px 0 0;
+    border-bottom: none;
+  }
+
+  .voice-trigger.open {
+    border-radius: 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger-ring,
+  .voice-mic-btn.listening,
+  .spinning {
+    animation: none;
+  }
+
+  .voice-panel,
+  .voice-overlay,
+  .voice-message {
+    animation: none;
+  }
+}
